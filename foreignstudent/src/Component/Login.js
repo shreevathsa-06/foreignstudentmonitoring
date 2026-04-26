@@ -8,7 +8,7 @@ export default function Login() {
     const [userid, setUserId] = useState("");
     const [password, setPassword] = useState("");
     const [user, setUser] = useState("");
-    const usertype = ["Admin", "PassportStaff","College","PoliceStaff"];
+    const usertype = ["Admin", "PassportStaff", "College", "PoliceStaff"];
     const navigate = useNavigate();
     function handleLoginVerify(e) {
         debugger
@@ -18,47 +18,43 @@ export default function Login() {
             id: userid,
             password: password,
         };
-        if(user=="")
-        {
+        if (user == "") {
             toast.error("Select User Type")
 
         }
-        else if(userid=="")
-        {
+        else if (userid == "") {
             toast.error("Enter User Id")
         }
-        else if(password=="")
-        {
+        else if (password == "") {
             toast.error("Enter Password")
         }
-        else
-        {
-        axios
-            .post('http://localhost:8080/LoginVerify', data)
-            .then((res) => {
+        else {
+            axios
+                .post('http://localhost:8080/LoginVerify', data)
+                .then((res) => {
 
-                sessionStorage.setItem("UserId", userid)
-                //alert("Login Successfully")
-                toast.success("Login Successfully")
+                    sessionStorage.setItem("UserId", userid)
+                    //alert("Login Successfully")
+                    toast.success("Login Successfully")
 
-                debugger;
-                if (user === "Admin") {
-                    navigate("/admindashboard/addstate");
-                } else if (user === "PassportStaff") {
-                    navigate("/passportstaffdashboard/addforeignstudentpassport");
-                }
-                else if (user === "College") {
-                    navigate("/collegedashboard/viewforeignstudent");
-                }
-                else if (user === "PoliceStaff") {
-                    navigate("/policedashboard/addcrime");
-                }
-                ClearAll();
-            })
-            .catch((err) => {
-                console.log(err);
-                alert("invalid")
-            });
+                    debugger;
+                    if (user === "Admin") {
+                        navigate("/admindashboard/addstate");
+                    } else if (user === "PassportStaff") {
+                        navigate("/passportstaffdashboard/addforeignstudentpassport");
+                    }
+                    else if (user === "College") {
+                        navigate("/collegedashboard/viewforeignstudent");
+                    }
+                    else if (user === "PoliceStaff") {
+                        navigate("/policedashboard/addcrime");
+                    }
+                    ClearAll();
+                })
+                .catch((err) => {
+                    console.log(err);
+                    alert("invalid")
+                });
         }
     }
     function ClearAll() {
@@ -66,8 +62,8 @@ export default function Login() {
         setUser("");
         setUserId("");
     }
-  return (
-    <div className="container">
+    return (
+        <div className="container">
             <h1 className='text-center my-2 text-primary'>Foreign Student System</h1>
             <div className='row'>
                 <div className='col-6'>
@@ -114,8 +110,8 @@ export default function Login() {
                 </div>
             </div>
             <div className='bg-dark text-light my-5'>
-                <p className='py-4 text-center'>© 2023 Foreign Student System. All Rights Reserved | Design by Torus Solutions</p>
+                <p className='py-4 text-center'>© 2023 Foreign Student System. All Rights Reserved | Design by Shreevathsa GB</p>
             </div>
         </div>
-  )
+    )
 }
